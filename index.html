@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no">
+    <title>Hubungi Kami - Permata Store</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { background-color: #f5f5f5; }
+
+        /* Header */
+        .header-top { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; background: #fff; border-bottom: 1px solid #eee; }
+        .icons-left { display: flex; align-items: center; gap: 15px; font-size: 22px; color: #000; }
+        .logo-text { font-size: 22px; font-weight: bold; color: #000; }
+        .menu-btn { background: #ff0000; color: #fff; padding: 10px 20px; border-radius: 4px; text-decoration: none; font-weight: bold; display: flex; align-items: center; gap: 8px; }
+        .help-section { padding: 15px 20px; background: #fff; border-bottom: 1px solid #eee; }
+        .help-text { color: #ff0000; font-size: 18px; font-weight: bold; display: flex; align-items: center; gap: 5px; }
+
+        /* Banner */
+        .banner { height: 200px; background: url('https://via.placeholder.com/1200x300') center/cover; display: flex; align-items: center; padding: 0 20px; }
+        .banner-text { color: #003366; font-size: 26px; font-weight: bold; }
+
+        /* Formulir */
+        .form-container { width: 90%; max-width: 800px; margin: -50px auto 30px; background: #fff; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); overflow: hidden; }
+        .form-header { background: #003366; color: #fff; padding: 15px 20px; font-size: 20px; font-weight: bold; border-bottom: 3px solid #ffcc00; }
+        .form-body { padding: 30px 20px; }
+        .form-group { margin-bottom: 25px; display: none; }
+        .form-group.active { display: block; }
+        .form-label { display: block; font-size: 18px; color: #333; margin-bottom: 10px; font-weight: 500; }
+        .required { color: #ff6600; margin-left: 5px; }
+        .form-select, .form-input, .form-textarea { width: 100%; padding: 12px 15px; border: none; border-bottom: 2px solid #ccc; font-size: 18px; color: #333; background: transparent; outline: none; }
+        .form-select:focus, .form-input:focus, .form-textarea:focus { border-bottom-color: #003366; }
+        .form-select { appearance: none; background: url('data:image/svg+xml;charset=US-ASCII,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path fill="%23003366" d="M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z"/></svg>') no-repeat right 10px center; }
+        .form-textarea { min-height: 100px; resize: vertical; }
+        .submit-btn { width: 100%; padding: 15px; background: #003366; color: #fff; border: none; border-radius: 4px; font-size: 18px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+        .submit-btn:hover { background: #002244; }
+        .submit-btn.loading { background: #004488; cursor: not-allowed; }
+        .submit-btn.loading::after { content: ""; display: inline-block; width: 16px; height: 16px; margin-left: 10px; border: 2px solid #fff; border-top: 2px solid transparent; border-radius: 50%; animation: spin 1s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .error-message { color: #ff6600; font-size: 14px; margin-top: 5px; display: none; }
+        .success-message { color: #009933; font-size: 14px; margin-top: 10px; display: none; text-align: center; }
+
+        /* Footer - Diperbaiki */
+        .footer { 
+            background: #333; 
+            color: #fff; 
+            padding: 30px 20px; 
+            line-height: 1.6;
+        }
+        .footer-top { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            margin-bottom: 20px; 
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .language-select { 
+            color: #fff; 
+            font-size: 18px; 
+            font-weight: bold; 
+            display: flex; 
+            align-items: center; 
+            gap: 5px; 
+        }
+        .language-buttons { 
+            display: flex; 
+            gap: 8px; 
+        }
+        .lang-btn { 
+            padding: 6px 12px; 
+            border: none; 
+            border-radius: 4px; 
+            cursor: pointer; 
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .lang-btn.en { 
+            background: #ccc; 
+            color: #000; 
+        }
+        .lang-btn.bh { 
+            background: #ff0000; 
+            color: #fff; 
+        }
+        .footer-links { 
+            display: flex; 
+            flex-wrap: wrap; 
+            gap: 15px; 
+            margin-bottom: 20px; 
+        }
+        .footer-links a { 
+            color: #fff; 
+            text-decoration: none; 
+            font-size: 14px;
+        }
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+        }
+        .footer-copyright { 
+            color: #ccc; 
+            font-size: 14px; 
+        }
+        .footer-social { 
+            display: flex; 
+            gap: 15px; 
+            font-size: 22px; 
+        }
+        .footer-social span {
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="header-top">
+        <div class="icons-left">
+            <span>☰</span>
+            <span class="logo-text"><img src="mandiri.png" width="50%" alt=""></span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 15px;">
+            <span>?</span>
+            <a href="#" class="menu-btn">Menu</a>
+        </div>
+    </div>
+
+    <div class="help-section">
+        <div class="help-text">Bantuan <span>▼</span></div>
+    </div>
+
+    <div class="banner">
+        <div class="banner-text"></div>
+    </div>
+
+    <div class="form-container">
+        <div class="form-header">Formulir Permintaan</div>
+        <div class="form-body">
+            <form id="contactForm">
+                <div class="form-group active">
+                    <label class="form-label">Perihal</label>
+                    <select class="form-select" id="perihal" name="perihal">
+                        <option value="umum">Pilih Opsi</option>
+                        <option value="produk">Bantuan Layanan</option>
+                        <option value="keluhan">Keluhan</option>
+                        <option value="saran">Saran & Masukan</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="form-umum">
+                    <label class="form-label">Nama <span class="required">✳</span></label>
+                    <input type="text" class="form-input" name="nama" placeholder="Masukan nama">
+                    <div class="error-message" id="error-nama-umum">Nama wajib diisi</div>
+
+                    <label class="form-label">Pertanyaan Umum <span class="required">✳</span></label>
+                    <textarea class="form-textarea" name="pertanyaan" placeholder="Tuliskan pertanyaan Anda"></textarea>
+                    <div class="error-message" id="error-pertanyaan">Pertanyaan wajib diisi</div>
+                </div>
+
+                <div class="form-group" id="form-produk">
+                    <label class="form-label">Nama <span class="required">✳</span></label>
+                    <input type="text" class="form-input" name="nama" placeholder="Masukan nama">
+                    <div class="error-message" id="error-nama-produk">Nama wajib diisi</div>
+
+                    <label class="form-label">Jenis Kendala<span class="required">✳</span></label>
+                    <select class="form-select" name="jenisProduk">
+                        <option value="">Pilih Bantuan</option>
+                        <option value="tabungan">Annual Fee</option>
+                        <option value="kredit">Kartu Kredit</option>
+                        <option value="investasi">Investasi</option>
+                        <option value="kta">Bantuan Lain</option>
+                    </select>
+                    <div class="error-message" id="error-jenisProduk">Jenis produk wajib dipilih</div>
+
+                    <label class="form-label">Detail Pertanyaan <span class="required">✳</span></label>
+                    <textarea class="form-textarea" name="detailPertanyaan" placeholder="Jelaskan detail pertanyaan Anda"></textarea>
+                    <div class="error-message" id="error-detailPertanyaan">Detail pertanyaan wajib diisi</div>
+                </div>
+
+                <div class="form-group" id="form-keluhan">
+                    <label class="form-label">Nama <span class="required">✳</span></label>
+                    <input type="text" class="form-input" name="nama" placeholder="Masukan nama">
+                    <div class="error-message" id="error-nama-keluhan">Nama wajib diisi</div>
+
+                    <label class="form-label">Nomor Rekening/Transaksi <span class="required">✳</span></label>
+                    <input type="text" class="form-input" name="nomorRekening" placeholder="Masukan nomor">
+                    <div class="error-message" id="error-nomorRekening">Nomor rekening/transaksi wajib diisi</div>
+
+                    <label class="form-label">Deskripsi Keluhan <span class="required">✳</span></label>
+                    <textarea class="form-textarea" name="deskripsiKeluhan" placeholder="Jelaskan keluhan Anda"></textarea>
+                    <div class="error-message" id="error-deskripsiKeluhan">Deskripsi keluhan wajib diisi</div>
+                </div>
+
+                <div class="form-group" id="form-saran">
+                    <label class="form-label">Nama <span class="required">✳</span></label>
+                    <input type="text" class="form-input" name="nama" placeholder="Masukan nama">
+                    <div class="error-message" id="error-nama-saran">Nama wajib diisi</div>
+
+                    <label class="form-label">Saran/Masukan <span class="required">✳</span></label>
+                    <textarea class="form-textarea" name="saran" placeholder="Tuliskan saran Anda"></textarea>
+                    <div class="error-message" id="error-saran">Saran/masukan wajib diisi</div>
+                </div>
+
+                <div class="success-message" id="successMessage">Data berhasil dikirim!</div>
+                <button type="submit" class="submit-btn">LANJUT</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="footer-top">
+            <div class="language-select">Indonesia <span>▼</span></div>
+            <div class="language-buttons">
+                <button class="lang-btn en">EN</button>
+                <button class="lang-btn bh">BH</button>
+            </div>
+        </div>
+        <div class="footer-links">
+            <a href="#">Syarat dan Ketentuan</a>
+            <a href="#">Kebijakan Privacy</a>
+            <a href="#">Fair Dealing</a>
+            <a href="#">Vulnerability Disclosure Policy</a>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-copyright">©2025 PT Bank Mandiri Indonesia. Semua hak dilindungi.</div>
+            <div class="footer-social">
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Memanggil file script eksternal -->
+    <script src="script.js"></script>
+</body>
+</html>
